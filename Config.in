@@ -1,2 +1,3 @@
 source "$BR2_EXTERNAL_PANE_PATH/package/labwc/Config.in"
 source "$BR2_EXTERNAL_PANE_PATH/package/pane-wine/Config.in"
+source "$BR2_EXTERNAL_PANE_PATH/package/pane-shell/Config.in"

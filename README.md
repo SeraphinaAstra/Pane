@@ -8,5 +8,7 @@ base distro) with OpenRC, dash as `/bin/sh`, labwc and Wine.
 
 ## Status
 
-Milestone 0: boot in a VM to a green desktop with Wine Notepad open.
-Right-click the desktop for the placeholder Start menu.
+Milestone 1: boots in a VM to a green desktop that can run Wine apps and shut down.
+A taskbar with a Start menu, a window list, a clock and the activation watermark.
+
+`tools/vmtest.py` boots the image headless, clicks and takes screenshots.

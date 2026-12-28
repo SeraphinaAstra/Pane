@@ -6,6 +6,6 @@
     <item label="Command Prompt"><action name="Execute" command="pane-run wineconsole"/></item>
     <item label="Control Panel"><action name="Execute" command="pane-run control"/></item>
     <separator/>
-    <item label="Shut down"><action name="Execute" command="foot -e /sbin/poweroff"/></item>
+    <item label="Shut down"><action name="Execute" command="sudo /sbin/openrc-shutdown -p now"/></item>
   </menu>
 </openbox_menu>

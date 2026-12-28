@@ -1,0 +1,1 @@
+/etc/sudoers.d/pane-power f 0440 0 0 - - - - -

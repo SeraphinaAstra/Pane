@@ -6,7 +6,7 @@ command_user="pane:pane"
 directory=/home/pane
 output_log=/var/log/pane-session.log
 error_log=/var/log/pane-session.log
-supervise_daemon_args="-e HOME=/home/pane -e XDG_RUNTIME_DIR=/run/user/1000"
+supervise_daemon_args="-e HOME=/home/pane -e XDG_RUNTIME_DIR=/run/user/1000 -e WLR_NO_HARDWARE_CURSORS=1"
 
 depend() {
 	need seatd localmount

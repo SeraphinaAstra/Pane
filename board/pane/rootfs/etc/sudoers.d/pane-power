@@ -1,0 +1,1 @@
+pane ALL=(root) NOPASSWD: /sbin/openrc-shutdown -p now, /sbin/openrc-shutdown -r now
