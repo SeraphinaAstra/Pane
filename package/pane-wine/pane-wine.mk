@@ -25,9 +25,15 @@ PANE_WINE_INSTALL_TARGET_OPTS = DESTDIR=$(TARGET_DIR) install-lib
 PANE_WINE_CONF_OPTS = \
 	--with-wine-tools=$(BUILD_DIR)/host-wine-$(WINE_VERSION) \
 	--enable-archs=i386,x86_64 \
-	--with-mingw --with-x --disable-tests \
+	--with-mingw --with-x --disable-tests --enable-nls \
 	--without-wayland --without-vulkan --without-opengl \
 	--without-capi --without-coreaudio --without-gettext \
 	--without-gphoto --without-opencl --without-oss
+
+# Cross builds with --with-wine-tools do not install the launcher
+define PANE_WINE_INSTALL_LAUNCHER
+	ln -sf ../lib/wine/x86_64-unix/wine $(TARGET_DIR)/usr/bin/wine
+endef
+PANE_WINE_POST_INSTALL_TARGET_HOOKS += PANE_WINE_INSTALL_LAUNCHER
 
 $(eval $(autotools-package))
