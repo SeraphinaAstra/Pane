@@ -16,3 +16,9 @@ foreign.c:
 	$(SCANNER) private-code wlr-foreign-toplevel-management-unstable-v1.xml $@
 xdg.c:
 	$(SCANNER) private-code $(XDG) $@
+
+pane-splash: pane-splash.c
+	$(CC) $(CFLAGS) -o $@ pane-splash.c $(LDFLAGS) `$(PKG_CONFIG) --cflags --libs cairo`
+
+all: pane-shell pane-splash
+.DEFAULT_GOAL := all

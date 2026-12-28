@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+description="Boot splash"
+
+depend() {
+	need localmount
+}
+
+start() {
+	# never hold up or fail the boot over a picture
+	/usr/bin/pane-splash && sleep 2
+	return 0
+}
