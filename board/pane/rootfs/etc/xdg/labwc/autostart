@@ -1,0 +1,2 @@
+swaybg -c '#4caf50' &
+pane-run notepad &

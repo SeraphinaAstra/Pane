@@ -1,0 +1,4 @@
+window.active.title.bg.color: #2e9e44
+window.active.label.text.color: #ffffff
+window.active.button.unpressed.image.color: #ffffff
+window.inactive.title.bg.color: #b7dfbc

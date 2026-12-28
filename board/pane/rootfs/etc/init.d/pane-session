@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+description="Pane desktop session"
+supervisor=supervise-daemon
+command=/usr/bin/labwc
+command_user="pane:pane"
+directory=/home/pane
+output_log=/var/log/pane-session.log
+error_log=/var/log/pane-session.log
+supervise_daemon_args="-e HOME=/home/pane -e XDG_RUNTIME_DIR=/run/user/1000"
+
+depend() {
+	need seatd localmount
+	after udev-trigger udev-settle
+}
+
+start_pre() {
+	checkpath -d -m 0755 /run/user
+	checkpath -d -m 0700 -o pane:pane /run/user/1000
+	checkpath -f -m 0644 -o pane:pane /var/log/pane-session.log
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run a Windows program without the user having to know about Wine.
+export WINEDEBUG="${WINEDEBUG:--all}"
+# No Gecko/Mono yet: stop Wine asking to download them.
+export WINEDLLOVERRIDES="mscoree,mshtml="
+exec wine "$@"

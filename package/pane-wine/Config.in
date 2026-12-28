@@ -1,0 +1,19 @@
+config BR2_PACKAGE_PANE_WINE
+	bool "wine (64-bit, new WoW64)"
+	depends on BR2_x86_64
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_XLIB_LIBX11
+	select BR2_PACKAGE_XLIB_LIBXCOMPOSITE
+	select BR2_PACKAGE_XLIB_LIBXCURSOR
+	select BR2_PACKAGE_XLIB_LIBXEXT
+	select BR2_PACKAGE_XLIB_LIBXFIXES
+	select BR2_PACKAGE_XLIB_LIBXI
+	select BR2_PACKAGE_XLIB_LIBXRANDR
+	select BR2_PACKAGE_XLIB_LIBXRENDER
+	select BR2_PACKAGE_FREETYPE
+	select BR2_PACKAGE_FONTCONFIG
+	select BR2_PACKAGE_ALSA_LIB
+	select BR2_PACKAGE_GNUTLS
+	help
+	  Wine built for x86_64 with 32-bit Windows support through the
+	  new WoW64 mode. Buildroot's own wine package is 32-bit only.

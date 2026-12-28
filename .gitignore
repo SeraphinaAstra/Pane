@@ -1,0 +1,5 @@
+/buildroot/
+/output/
+/dl/
+/.ccache/
+*.log
