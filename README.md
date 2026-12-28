@@ -8,7 +8,7 @@ base distro) with OpenRC, dash as `/bin/sh`, labwc and Wine.
 
 ## Status
 
-Milestone 1: boots in a VM to a green desktop that can run Wine apps and shut down.
+Milestone 2: a UEFI disk image (`output/images/disk.img`) that boots itself, with NVMe, USB, Intel network and Intel audio drivers.
 A taskbar with a Start menu, a window list, a clock and the activation watermark.
 
 `tools/vmtest.py` boots the image headless, clicks and takes screenshots.
