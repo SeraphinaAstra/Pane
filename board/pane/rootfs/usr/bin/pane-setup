@@ -1,0 +1,10 @@
+#!/bin/sh
+# Teach Wine's File Explorer to open Linux programs. Runs once per user.
+done_file="$HOME/.pane-setup-3"
+[ -f "$done_file" ] && exit 0
+reg() { pane-run reg add "HKLM\\Software\\Classes\\$1" /ve /d "$2" /f >/dev/null; }
+reg 'PaneProgram\shell\open\command' '"Z:\usr\bin\pane-open" "%1"' || exit 1
+for ext in .AppImage .x86_64 .elf .run .paneunix; do
+	reg "$ext" PaneProgram || exit 1
+done
+touch "$done_file"

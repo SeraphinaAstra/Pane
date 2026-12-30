@@ -1,0 +1,20 @@
+--- a/dlls/shell32/shlexec.c	2026-12-28 04:26:24.196879285 -0500
++++ b/dlls/shell32/shlexec.c	2026-12-28 04:26:24.209204311 -0500
+@@ -706,11 +706,12 @@
+         /* .\FILE.EXE :( */
+         TRACE("xlpFile=%s,extension=%s\n", debugstr_w(xlpFile), debugstr_w(extension));
+ 
+-        if (extension == NULL || extension[1]==0)
+-        {
+-            WARN("Returning SE_ERR_NOASSOC\n");
+-            return SE_ERR_NOASSOC;
+-        }
++        /* Pane: files without an extension may be Linux programs, so give
++         * them a pseudo extension that pane-setup associates with pane-open */
++        if ((extension == NULL || extension[1]==0 || wcschr(extension, '\\')) && !wcsstr(xlpFile, L"pane-open"))
++            extension = (WCHAR *)L".paneunix";
++        if (extension == NULL || extension[1]==0)
++            return SE_ERR_NOASSOC;
+ 
+         /* Three places to check: */
+         /* 1. win.ini, [windows], programs (NB no leading '.') */

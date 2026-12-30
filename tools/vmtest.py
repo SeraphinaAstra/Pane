@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Boot the image headless, click things, take screenshots.
 
-usage: vmtest.py OUTDIR [ACTION...]   actions: wait:SECS click:X,Y shot:NAME type:LINE
+usage: vmtest.py OUTDIR [ACTION...]   actions: wait:SECS click:X,Y shot:NAME type:LINE dclick:X,Y
 The VM runs with -snapshot, so the image is not modified.
 """
 import json, os, shutil, socket, subprocess, sys, tempfile, time
@@ -69,6 +69,14 @@ for action in sys.argv[2:]:
               {"type": "abs", "data": {"axis": "y", "value": y * 32767 // H}})
         for down in (True, False):
             event({"type": "btn", "data": {"button": "left", "down": down}})
+    elif kind == "dclick":
+        x, y = map(int, arg.split(","))
+        qmp("input-send-event", events=[{"type": "abs", "data": {"axis": "x", "value": x * 32767 // W}},
+                                        {"type": "abs", "data": {"axis": "y", "value": y * 32767 // H}}])
+        time.sleep(0.3)
+        for down in (True, False, True, False):
+            qmp("input-send-event", events=[{"type": "btn", "data": {"button": "left", "down": down}}])
+            time.sleep(0.05)
     elif kind == "shot":
         print(arg, qmp("screendump", filename=os.path.join(out, arg + ".png"), format="png"))
 print("vm still running:", vm.poll() is None)

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Open a file the way a double-click should, without anyone seeing a terminal.
+f="$1"
+case "$f" in
+?:\\*) f="$(winepath -u "$f")" ;;
+esac
+log="/tmp/pane-open.log"
+
+fail() {
+	printf 'Pane could not open this file.\r\n\r\n%s\r\n\r\n%s\r\n' "$f" "$1" > /tmp/pane-error.txt
+	exec pane-run notepad /tmp/pane-error.txt
+}
+
+[ -f "$f" ] || fail "The file was not found."
+
+case "$f" in
+*.[Mm][Ss][Ii]) exec pane-run msiexec /i "$f" ;;
+esac
+
+case "$(head -c 4 "$f" | od -An -tx1 | tr -d ' \n')" in
+4d5a*) exec pane-run "$f" ;;
+7f454c46) ;;
+*) fail "It is not a program Pane knows how to run." ;;
+esac
+
+chmod u+x "$f" 2>/dev/null || fail "Pane is not allowed to run files from this location."
+cd "$(dirname "$f")" || exit 1
+# Lets AppImages run without FUSE (they unpack to /tmp first)
+export APPIMAGE_EXTRACT_AND_RUN=1
+start=$(date +%s)
+"$f" > "$log" 2>&1
+status=$?
+# Only complain if it died straight away
+if [ "$status" -ne 0 ] && [ $(($(date +%s) - start)) -lt 10 ]; then
+	fail "$(tail -n 5 "$log")"
+fi
